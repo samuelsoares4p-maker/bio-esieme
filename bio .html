@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DEV @_esieme | Full Stack & Automação</title>
-    <!-- Font Awesome 6 (Gratuito) -->
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ===== RESET & BASE ===== */
+        
         * {
             margin: 0;
             padding: 0;
@@ -49,7 +49,91 @@
             color: #cbd0e3;
         }
 
-        /* ===== HEADER ===== */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        .grid-servicos .card-servico,
+        .grid-projetos .projeto-card,
+        .depoimentos-grid .depoimento,
+        .biografia-grid .texto,
+        .biografia-grid .destaques-bio,
+        .timeline-item,
+        .contato-box,
+        .contato-extra,
+        .hero .tags span,
+        .hero .bio,
+        .hero .cta-hero a,
+        .item-carrossel {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .grid-servicos .card-servico.visible,
+        .grid-projetos .projeto-card.visible,
+        .depoimentos-grid .depoimento.visible,
+        .biografia-grid .texto.visible,
+        .biografia-grid .destaques-bio.visible,
+        .timeline-item.visible,
+        .contato-box.visible,
+        .contato-extra.visible,
+        .hero .tags span.visible,
+        .hero .bio.visible,
+        .hero .cta-hero a.visible,
+        .item-carrossel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        .grid-servicos .card-servico:nth-child(1) { transition-delay: 0.05s; }
+        .grid-servicos .card-servico:nth-child(2) { transition-delay: 0.10s; }
+        .grid-servicos .card-servico:nth-child(3) { transition-delay: 0.15s; }
+        .grid-servicos .card-servico:nth-child(4) { transition-delay: 0.20s; }
+        .grid-servicos .card-servico:nth-child(5) { transition-delay: 0.25s; }
+        .grid-servicos .card-servico:nth-child(6) { transition-delay: 0.30s; }
+
+        .grid-projetos .projeto-card:nth-child(1) { transition-delay: 0.05s; }
+        .grid-projetos .projeto-card:nth-child(2) { transition-delay: 0.10s; }
+        .grid-projetos .projeto-card:nth-child(3) { transition-delay: 0.15s; }
+        .grid-projetos .projeto-card:nth-child(4) { transition-delay: 0.20s; }
+        .grid-projetos .projeto-card:nth-child(5) { transition-delay: 0.25s; }
+        .grid-projetos .projeto-card:nth-child(6) { transition-delay: 0.30s; }
+
+        .depoimentos-grid .depoimento:nth-child(1) { transition-delay: 0.05s; }
+        .depoimentos-grid .depoimento:nth-child(2) { transition-delay: 0.10s; }
+        .depoimentos-grid .depoimento:nth-child(3) { transition-delay: 0.15s; }
+        .depoimentos-grid .depoimento:nth-child(4) { transition-delay: 0.20s; }
+
+        .timeline-item:nth-child(1) { transition-delay: 0.05s; }
+        .timeline-item:nth-child(2) { transition-delay: 0.10s; }
+        .timeline-item:nth-child(3) { transition-delay: 0.15s; }
+        .timeline-item:nth-child(4) { transition-delay: 0.20s; }
+        .timeline-item:nth-child(5) { transition-delay: 0.25s; }
+        .timeline-item:nth-child(6) { transition-delay: 0.30s; }
+        .timeline-item:nth-child(7) { transition-delay: 0.35s; }
+
+        .item-carrossel:nth-child(1) { transition-delay: 0.05s; }
+        .item-carrossel:nth-child(2) { transition-delay: 0.10s; }
+        .item-carrossel:nth-child(3) { transition-delay: 0.15s; }
+        .item-carrossel:nth-child(4) { transition-delay: 0.20s; }
+        .item-carrossel:nth-child(5) { transition-delay: 0.25s; }
+        .item-carrossel:nth-child(6) { transition-delay: 0.30s; }
+        .item-carrossel:nth-child(7) { transition-delay: 0.35s; }
+
+        
         header {
             background: rgba(11, 13, 21, 0.92);
             backdrop-filter: blur(14px);
@@ -107,7 +191,7 @@
             background: #6d28d9;
         }
 
-        /* ===== HERO ===== */
+        
         .hero {
             padding: 5rem 0 4rem;
             text-align: center;
@@ -196,7 +280,7 @@
             color: #c4b5fd;
         }
 
-        /* ===== BIOGRAFIA EXTENDIDA ===== */
+        
         .biografia-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -236,7 +320,7 @@
             width: 1.4rem;
         }
 
-        /* ===== SERVIÇOS ===== */
+        
         .grid-servicos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -291,7 +375,7 @@
             margin-right: 0.5rem;
         }
 
-        /* ===== CARROSSEL LINGUAGENS ===== */
+        
         .carrossel {
             display: flex;
             gap: 2rem;
@@ -348,7 +432,7 @@
             letter-spacing: 4px;
         }
 
-        /* ===== TIMELINE / CRONOGRAMA ===== */
+        
         .timeline {
             display: flex;
             flex-direction: column;
@@ -382,7 +466,7 @@
             font-size: 0.95rem;
         }
 
-        /* ===== PROJETOS DETALHADOS ===== */
+        
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -430,7 +514,7 @@
             font-size: 0.7rem;
         }
 
-        /* ===== DEPOIMENTOS ===== */
+        
         .depoimentos-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -460,7 +544,7 @@
             font-weight: 400;
         }
 
-        /* ===== CONTATO ===== */
+        
         .contato-box {
             display: flex;
             flex-wrap: wrap;
@@ -523,7 +607,7 @@
             margin-right: 0.6rem;
         }
 
-        /* ===== FOOTER ===== */
+        
         footer {
             text-align: center;
             padding: 2.5rem 0;
@@ -553,7 +637,7 @@
             color: #c4b5fd;
         }
 
-        /* ===== RESPONSIVO ===== */
+        
         @media (max-width: 820px) {
             .biografia-grid {
                 grid-template-columns: 1fr;
@@ -614,29 +698,35 @@
 </header>
 
 <main>
-    <!-- ===== HERO ===== -->
+    
     <section class="hero container">
         <h1>Full Stack · Automação · Security</h1>
         <div class="sub">Transformando ideias em soluções digitais de alto impacto</div>
         <div class="tags">
-            <span>C++</span><span>C#</span><span>Python</span><span>JavaScript</span><span>Lua</span>
-            <span>SQL</span><span>React</span><span>Next</span>
+            <span class="reveal">C++</span>
+            <span class="reveal">C#</span>
+            <span class="reveal">Python</span>
+            <span class="reveal">JavaScript</span>
+            <span class="reveal">Lua</span>
+            <span class="reveal">SQL</span>
+            <span class="reveal">React</span>
+            <span class="reveal">Next</span>
         </div>
-        <p class="bio">
+        <p class="reveal bio">
             Mais de 7 anos criando sites, sistemas, macros e automações. Especialista em performance,
             segurança e experiência do usuário. Atendo desde startups até empresas consolidadas.
         </p>
         <div class="cta-hero">
-            <a href="#contato" class="btn-primary"><i class="fas fa-paper-plane"></i> Vamos conversar</a>
-            <a href="#projetos" class="btn-outline"><i class="fas fa-code"></i> Ver projetos</a>
+            <a href="#contato" class="btn-primary reveal"><i class="fas fa-paper-plane"></i> Vamos conversar</a>
+            <a href="#projetos" class="btn-outline reveal"><i class="fas fa-code"></i> Ver projetos</a>
         </div>
     </section>
 
-    <!-- ===== BIOGRAFIA ===== -->
+    
     <section id="bio" class="container">
-        <h2><i class="fas fa-user-astronaut"></i> Biografia</h2>
+        <h2 class="reveal"><i class="fas fa-user-astronaut"></i> Biografia</h2>
         <div class="biografia-grid">
-            <div class="texto">
+            <div class="texto reveal">
                 <p>
                     Sou desenvolvedor full stack com mais de 7 anos de experiência em automação, segurança e sistemas.
                     Minha trajetória começou com macros e scripts para otimizar tarefas repetitivas, evoluindo para
@@ -654,7 +744,7 @@
                     documentação e boas práticas.
                 </p>
             </div>
-            <div class="destaques-bio">
+            <div class="destaques-bio reveal">
                 <h4><i class="fas fa-star" style="color: #a78bfa; margin-right: 8px;"></i> Diferenciais</h4>
                 <ul>
                     <li><i class="fas fa-check-circle"></i> +40 projetos entregues</li>
@@ -668,11 +758,11 @@
         </div>
     </section>
 
-    <!-- ===== SERVIÇOS ===== -->
+    
     <section id="servicos" class="container">
-        <h2><i class="fas fa-cogs"></i> Serviços & Soluções</h2>
+        <h2 class="reveal"><i class="fas fa-cogs"></i> Serviços & Soluções</h2>
         <div class="grid-servicos">
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-globe"></i>
                 <h3>Sites & Landing Pages</h3>
                 <div class="destaque">+12 projetos</div>
@@ -683,7 +773,7 @@
                     <li><i class="fas fa-chevron-right"></i> SEO e performance otimizados</li>
                 </ul>
             </div>
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-database"></i>
                 <h3>Sistemas de Gestão</h3>
                 <div class="destaque">+7 sistemas</div>
@@ -694,7 +784,7 @@
                     <li><i class="fas fa-chevron-right"></i> Controle de usuários e permissões</li>
                 </ul>
             </div>
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-robot"></i>
                 <h3>Macros & Automação</h3>
                 <div class="destaque">+20 scripts</div>
@@ -705,7 +795,7 @@
                     <li><i class="fas fa-chevron-right"></i> Aumento de produtividade</li>
                 </ul>
             </div>
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-desktop"></i>
                 <h3>Programas Desktop</h3>
                 <div class="destaque">+9 apps</div>
@@ -716,7 +806,7 @@
                     <li><i class="fas fa-chevron-right"></i> Integração com sistemas</li>
                 </ul>
             </div>
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-bolt"></i>
                 <h3>Bots & RPA</h3>
                 <div class="destaque">+15 bots</div>
@@ -727,7 +817,7 @@
                     <li><i class="fas fa-chevron-right"></i> Integração entre plataformas</li>
                 </ul>
             </div>
-            <div class="card-servico">
+            <div class="card-servico reveal">
                 <i class="fas fa-film"></i>
                 <h3>Hack APP Premium</h3>
                 <div class="destaque">+12 geradores</div>
@@ -741,47 +831,47 @@
         </div>
     </section>
 
-    <!-- ===== CARROSSEL SKILLS ===== -->
+    
     <section id="skills" class="container">
-        <h2><i class="fas fa-code"></i> Linguagens & Tecnologias</h2>
+        <h2 class="reveal"><i class="fas fa-code"></i> Linguagens & Tecnologias</h2>
         <div class="carrossel">
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>C++</h4>
                 <div class="nivel">Avançado · 7+ anos</div>
                 <p>Performance máxima para sistemas desktop, jogos e aplicações de baixo nível. Domínio de ponteiros, STL e otimização.</p>
                 <div class="tech-icons"><i class="fas fa-microchip"></i> <i class="fas fa-bolt"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>C#</h4>
                 <div class="nivel">Avançado · 6+ anos</div>
                 <p>Ecossistema .NET para sistemas de gestão, APIs e aplicações empresariais. Entity Framework, LINQ e boas práticas.</p>
                 <div class="tech-icons"><i class="fas fa-window-maximize"></i> <i class="fas fa-database"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>Python</h4>
                 <div class="nivel">Avançado · 6+ anos</div>
                 <p>Automação, RPA, scripts de dados e bots. Uso intensivo de Selenium, PyAutoGUI, Pandas e Flask.</p>
                 <div class="tech-icons"><i class="fab fa-python"></i> <i class="fas fa-robot"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>JavaScript</h4>
                 <div class="nivel">Avançado · 5+ anos</div>
                 <p>Front-end moderno com React, Next.js e Tailwind. Crio interfaces interativas e responsivas.</p>
                 <div class="tech-icons"><i class="fab fa-js"></i> <i class="fab fa-react"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>Lua</h4>
                 <div class="nivel">Intermediário · 4+ anos</div>
                 <p>Macros avançadas, scripts para jogos e automação leve. Integração com C/C++ para performance.</p>
                 <div class="tech-icons"><i class="fas fa-scroll"></i> <i class="fas fa-gamepad"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>SQL</h4>
                 <div class="nivel">Avançado · 6+ anos</div>
                 <p>Modelagem de dados, consultas complexas e otimização. Uso com MySQL, PostgreSQL e SQL Server.</p>
                 <div class="tech-icons"><i class="fas fa-database"></i> <i class="fas fa-chart-line"></i></div>
             </div>
-            <div class="item-carrossel">
+            <div class="item-carrossel reveal">
                 <h4>React & Next</h4>
                 <div class="nivel">Avançado · 4+ anos</div>
                 <p>Desenvolvimento de SPAs, SSR e SSG. Componentes reutilizáveis, hooks e otimização de performance.</p>
@@ -790,67 +880,67 @@
         </div>
     </section>
 
-    <!-- ===== TRAJETÓRIA ===== -->
+    
     <section id="trajetoria" class="container">
-        <h2><i class="fas fa-road"></i> Minha Trajetória</h2>
+        <h2 class="reveal"><i class="fas fa-road"></i> Minha Trajetória</h2>
         <div class="timeline">
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2018</div>
                 <div class="conteudo">
                     <h4>Início com Automação</h4>
                     <p>Comecei criando macros em Lua e AHK para automatizar tarefas em jogos e planilhas. Primeiros scripts comerciais.</p>
                 </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2019</div>
                 <div class="conteudo">
                     <h4>Primeiros Sistemas Web</h4>
                     <p>Migrei para desenvolvimento web com PHP e JavaScript. Criei sistemas de cadastro e dashboards para pequenas empresas.</p>
                 </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2020</div>
                 <div class="conteudo">
                     <h4>Especialização em C# e .NET</h4>
                     <p>Comecei a desenvolver sistemas de gestão completos com C#, Entity Framework e SQL Server. Primeiros projetos empresariais.</p>
                 </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2021</div>
                 <div class="conteudo">
                     <h4>Full Stack com React e Next</h4>
                     <p>Adotei o ecossistema React para front-end e Next.js para SSR. Criei landing pages, e-commerces e dashboards interativos.</p>
                 </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2022</div>
                 <div class="conteudo">
                     <h4>Automação Avançada com Python</h4>
                     <p>Expandi meu portfólio com RPA, bots para Discord/Telegram e integrações com APIs. Mais de 20 scripts entregues.</p>
                 </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="ano">2023</div>
                 <div class="conteudo">
                     <h4>Segurança e Performance</h4>
                     <p>Foquei em otimização de performance, SEO e segurança em todos os projetos. Mais de 40 projetos entregues com alta qualidade.</p>
                 </div>
             </div>
-            <div class="timeline-item">
-                <div class="ano">2024 — hoje</div>
+            <div class="timeline-item reveal">
+                <div class="ano">2024 — 2026</div>
                 <div class="conteudo">
                     <h4>Consultoria e Projetos Personalizados</h4>
-                    <p>Atendo clientes com soluções sob medida, desde landing pages até sistemas complexos. Suporte contínuo e evolução constante.</p>
+                    <p>Atendo clientes com soluções sob medida, desde landing pages até sistemas complexos. Suporte contínuo e evolução constante. Em 2026, continuo expandindo meu portfólio com novas tecnologias e abordagens inovadoras.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== PROJETOS ===== -->
+    
     <section id="projetos" class="container">
-        <h2><i class="fas fa-briefcase"></i> Projetos em Números</h2>
+        <h2 class="reveal"><i class="fas fa-briefcase"></i> Projetos em Números</h2>
         <div class="grid-projetos">
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>Landing Pages</h3>
                 <div class="qtd">8</div>
                 <div class="detalhe">React · Next · Tailwind</div>
@@ -860,7 +950,7 @@
                     <li><i class="fas fa-check"></i> Alta taxa de conversão</li>
                 </ul>
             </div>
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>Dashboards</h3>
                 <div class="qtd">3</div>
                 <div class="detalhe">React · Chart.js · API</div>
@@ -870,7 +960,7 @@
                     <li><i class="fas fa-check"></i> Filtros e exportação</li>
                 </ul>
             </div>
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>E-commerce</h3>
                 <div class="qtd">1</div>
                 <div class="detalhe">Next · Stripe · Tailwind</div>
@@ -880,7 +970,7 @@
                     <li><i class="fas fa-check"></i> Integração com Stripe</li>
                 </ul>
             </div>
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>Sistemas de Gestão</h3>
                 <div class="qtd">+7</div>
                 <div class="detalhe">C# · .NET · SQL</div>
@@ -890,7 +980,7 @@
                     <li><i class="fas fa-check"></i> Controle de usuários</li>
                 </ul>
             </div>
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>Macros & Scripts</h3>
                 <div class="qtd">+20</div>
                 <div class="detalhe">Lua · Python · AHK</div>
@@ -900,7 +990,7 @@
                     <li><i class="fas fa-check"></i> Tarefas repetitivas</li>
                 </ul>
             </div>
-            <div class="projeto-card">
+            <div class="projeto-card reveal">
                 <h3>Bots & RPA</h3>
                 <div class="qtd">+15</div>
                 <div class="detalhe">Python · Selenium · PyAutoGUI</div>
@@ -913,33 +1003,33 @@
         </div>
     </section>
 
-    <!-- ===== DEPOIMENTOS ===== -->
+    
     <section id="depoimentos" class="container">
-        <h2><i class="fas fa-quote-left"></i> O que dizem por aí</h2>
+        <h2 class="reveal"><i class="fas fa-quote-left"></i> O que dizem por aí</h2>
         <div class="depoimentos-grid">
-            <div class="depoimento">
+            <div class="depoimento reveal">
                 <p class="texto">“O site que ele fez para minha empresa aumentou as vendas em 40% em apenas 2 meses. Design impecável e performance incrível.”</p>
                 <div class="autor">Carlos Mendes <span>· CEO da TechStore</span></div>
             </div>
-            <div class="depoimento">
+            <div class="depoimento reveal">
                 <p class="texto">“Precisava de um sistema de gestão personalizado e ele entregou em tempo recorde. Profissional extremamente competente.”</p>
                 <div class="autor">Fernanda Lima <span>· Gerente de Operações</span></div>
             </div>
-            <div class="depoimento">
+            <div class="depoimento reveal">
                 <p class="texto">“As automações que ele criou para minha equipe economizaram mais de 20 horas por semana. Recomendo sem reservas.”</p>
                 <div class="autor">Rafael Souza <span>· Coordenador de TI</span></div>
             </div>
-            <div class="depoimento">
+            <div class="depoimento reveal">
                 <p class="texto">“Profissional completo: entende de front-end, back-end, automação e segurança. Um dos melhores com quem já trabalhei.”</p>
                 <div class="autor">Mariana Costa <span>· Product Manager</span></div>
             </div>
         </div>
     </section>
 
-    <!-- ===== CONTATO ===== -->
+    
     <section id="contato" class="container">
-        <h2><i class="fas fa-phone-alt"></i> Contato</h2>
-        <div class="contato-box">
+        <h2 class="reveal"><i class="fab fa-whatsapp"></i> Contato</h2>
+        <div class="contato-box reveal">
             <div class="contato-info">
                 <i class="fab fa-whatsapp"></i>
                 <span class="numero">(19) 99651-1725</span>
@@ -949,27 +1039,54 @@
                 <i class="fab fa-whatsapp"></i> Falar no WhatsApp
             </a>
         </div>
-        <div class="contato-extra">
-            <span><i class="fas fa-envelope"></i> dev.esieme@protonmail.com</span>
+        <div class="contato-extra reveal">
+            <span><i class="fas fa-envelope"></i> samuelsoares.4p@gmail.com</span>
             <span><i class="fas fa-clock"></i> Segunda a Sexta, 9h às 20h</span>
             <span><i class="fas fa-globe"></i> Atendimento remoto e presencial (SP)</span>
         </div>
     </section>
 </main>
 
-<!-- ===== FOOTER ===== -->
+
 <footer class="container">
     <div class="footer-social">
-        <a href="#"><i class="fab fa-github"></i></a>
-        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/samuelsoares4p-maker" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/esiemezy/" target="_blank"><i class="fab fa-instagram"></i></a>
     </div>
     <p>DEV @_esieme · Full Stack · Automação · Security</p>
     <p style="margin-top: 0.6rem; font-size: 0.85rem;">
-        <i class="fas fa-code"></i> Feito com <i class="fas fa-heart" style="color: #a78bfa;"></i> para você
+        <i class="fas fa-code"></i> The Best Developer <i class="fas fa-crown" style="color: #a78bfa;"></i>
     </p>
 </footer>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const reveals = document.querySelectorAll('.reveal');
+
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        // Observa cada elemento
+        reveals.forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
 
 </body>
 </html>
